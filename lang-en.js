@@ -258,6 +258,7 @@ var D={
 "✓ Βγήκε το κείμενο από τις σκαναρισμένες σελίδες": "✓ Text extracted from the scanned pages",
 "(σκαναρισμένη σελίδα — το κείμενο βγαίνει σε λίγο…)": "(scanned page — text coming shortly…)",
 "(το κείμενο φορτώνει…)": "(text loading…)",
+"Βγαίνει πρώτα το κείμενο από τις σκαναρισμένες σελίδες — πάτα ξανά σε λίγο": "Extracting the text from the scanned pages first — tap again shortly",
 "Μέγεθος γραμμάτων": "Text size",
 "Μικρά": "Small",
 "Μεσαία": "Medium",
