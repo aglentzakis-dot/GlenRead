@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.69">
+<meta name="app-version" content="2.70">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -816,12 +816,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.69"></script>
-<script src="metafora-lipsi.js?v=2.69"></script>
+<script src="metafora-rythmisi.js?v=2.70"></script>
+<script src="metafora-lipsi.js?v=2.70"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.69';
+const VERSION='2.70';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -3207,8 +3207,12 @@ let fromApp=false;
 
 // άνοιγμα PDF που «μοιράστηκε» προς την εφαρμογή
 // «Άνοιγμα με → GlenRead» (Windows/υπολογιστής): ένα αρχείο ανοίγει κατευθείαν· πολλές φωτογραφίες πάνε μαζί στο κόψιμο
+var launchBusy=false;
+function launchDone(){launchBusy=false;try{if(/[?&](anoigma|shared)=/.test(location.search))history.replaceState(history.state,'',location.pathname)}catch(e){}}
+// αν δεν έρθει αρχείο, καθαρίζει το σημάδι «άνοιγμα αρχείου» ώστε να μπορούν να μπουν οι αναβαθμίσεις
+setTimeout(()=>{if(!launchBusy)launchDone()},6000);
 if('launchQueue' in window)launchQueue.setConsumer(async p=>{
-  if(!p.files||!p.files.length)return;
+  if(!p.files||!p.files.length)return;launchBusy=true;setTimeout(launchDone,8000);
   const fs=[];for(const h of p.files){try{fs.push(await h.getFile())}catch(e){}}
   if(!fs.length)return;
   if(fs.length>1&&fs.every(f=>/^image\//.test(f.type)))return openSharedImages(fs);
@@ -3585,7 +3589,10 @@ $('#instNo').onclick=()=>{try{localStorage.setItem('glenread-inst-later',Date.no
 // ---------- Αναβάθμιση ----------
 // η νέα έκδοση φορτώνει μόνο όταν είσαι στην αρχική και δεν γίνεται κάποια δουλειά (ποτέ στη μέση της ανάγνωσης ή της αναγνώρισης)
 var updPending=false,updDone=false;
-function updReload(){if(updDone)return;try{if(sessionStorage.getItem('glenread-upd')==='1')return}catch(e){}const idle=!$('#home').classList.contains('hidden')&&$('#work').classList.contains('hidden')&&$('#dlg').classList.contains('hidden')&&$('#cam').classList.contains('hidden');
+function updReload(){if(updDone)return;try{if(sessionStorage.getItem('glenread-upd')==='1')return}catch(e){}
+  // ΠΟΤΕ ξαναφόρτωση την ώρα που ανοίγει αρχείο από άλλη εφαρμογή (χανόταν το αρχείο στο πρώτο άνοιγμα)
+  const launching=launchBusy||document.documentElement.classList.contains('anoigma')||/[?&](anoigma|shared)=/.test(location.search);
+  const idle=!launching&&!$('#home').classList.contains('hidden')&&$('#work').classList.contains('hidden')&&$('#dlg').classList.contains('hidden')&&$('#cam').classList.contains('hidden');
   if(!idle){toast('Νέα έκδοση έτοιμη — θα μπει όταν γυρίσεις στην αρχική');return}updDone=true;try{sessionStorage.setItem('glenread-upd','1')}catch(e){}flushAll();setTimeout(()=>location.reload(),300)}
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{
