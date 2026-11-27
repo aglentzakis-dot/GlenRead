@@ -2,8 +2,10 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
+(function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.67">
+<meta name="app-version" content="2.68">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -430,6 +432,9 @@ body.selon #bvAa{display:none}
 .fbRow button{min-width:44px}
 #bgOcr{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:40;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 10px #0003;border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;max-width:92vw}#bgOcr button{min-width:32px;min-height:32px;padding:0;border-radius:50%;background:transparent;color:var(--ink);border:none;font-size:15px}
 body.pv #gMenu,body.bookmode #gMenu{opacity:.75}body.pv #gMenu:active,body.bookmode #gMenu:active{opacity:1}
+html.anoigma #home,html.anoigma #tabs,html.anoigma #gMenu{visibility:hidden}
+#work:not(.hidden){animation:wkIn .2s .45s both}@keyframes wkIn{from{opacity:0}to{opacity:1}}
+body.pvwait #reader,body.pvwait #lowConf,body.pvwait #pgBar{visibility:hidden}
 </style>
 </head>
 <body>
@@ -812,12 +817,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.67"></script>
-<script src="metafora-lipsi.js?v=2.67"></script>
+<script src="metafora-rythmisi.js?v=2.68"></script>
+<script src="metafora-lipsi.js?v=2.68"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.67';
+const VERSION='2.68';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -839,7 +844,7 @@ function askPdfPw(wrong,name){return pwDlg('🔒 PDF με κωδικό',wrong?'<
 window.pdfLoad=pdfLoad;
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
-const show=id=>{if(id!=='home'&&history.state&&history.state.v!=='view')history.pushState({v:'view'},'');['home','work','read'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));document.body.classList.toggle('reading',id==='read');document.body.classList.toggle('onhome',id==='home');if(id!=='read'){PG.on=false;document.body.classList.remove('paged','bookmode');$('#bkSet').classList.add('hidden')}if(id==='read'){if(typeof pinApply==='function'){pinApply();rdApply();if(RD.awake)awake(true)}}else{document.body.removeAttribute('data-th');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}scrollTo(0,0);if(typeof setHH==='function')setHH();if(id==='home'&&typeof efmShow==='function')efmShow()};
+const show=id=>{if(id==='read'||(id==='home'&&!document.documentElement.classList.contains('anoigma')))document.documentElement.classList.remove('anoigma');if(id!=='home'&&history.state&&history.state.v!=='view')history.pushState({v:'view'},'');['home','work','read'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));document.body.classList.toggle('reading',id==='read');document.body.classList.toggle('onhome',id==='home');if(id!=='read'){PG.on=false;document.body.classList.remove('paged','bookmode');$('#bkSet').classList.add('hidden')}if(id==='read'){if(typeof pinApply==='function'){pinApply();rdApply();if(RD.awake)awake(true)}}else{document.body.removeAttribute('data-th');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}scrollTo(0,0);if(typeof setHH==='function')setHH();if(id==='home'&&typeof efmShow==='function')efmShow()};
 const prog=(p,m)=>{if(p!=null)$('#prog i').style.width=Math.round(p*100)+'%';if(m)$('#wMsg').textContent=m};
 let cancelled=false, doc=null, trOrig=null, trDoc=null; // doc = {id,name,pages:[{text,conf,ocr}],date}
 
@@ -1872,7 +1877,9 @@ function openReader(){
   const same=!!(l&&l.id===doc.id);posT=null;
   try{localStorage.setItem('glenread-last',JSON.stringify(same?l:{id:doc.id,y:0}))}catch(e){}posSave(same?l:{id:doc.id,y:0});
   pvClose();viewLabels();const wantPage=(!doc.kind||doc.slides)&&!(same&&l.v==='text'&&l.y>0); // πρώτη φορά: η σελίδα· μετά: όπου είχες μείνει
-  if(wantPage)pvOpen({auto:true}).then(()=>{if(same&&l.v==='page'&&pv.on)setTimeout(()=>{const el=$(`.pvp[data-i="${l.p||0}"]`);if(el){const r=el.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height*(l.f||0)-80)}},60)});
+  // ώσπου να φανεί η σελίδα, δεν «αναβοσβήνει» το κείμενο από κάτω
+  let pvP=null;if(wantPage){document.body.classList.add('pvwait');const un=()=>document.body.classList.remove('pvwait');setTimeout(un,1500);pvP=pvOpen({auto:true});pvP.finally(un).catch(()=>{})}
+  if(wantPage)pvP.then(()=>{if(same&&l.v==='page'&&pv.on)setTimeout(()=>{const el=$(`.pvp[data-i="${l.p||0}"]`);if(el){const r=el.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height*(l.f||0)-80)}},60)});
   else if(pgWant())pgSync(same&&l.y>0?l.y:0);
   else if(same&&l.y>0)setTimeout(()=>scrollTo(0,l.y*(document.body.scrollHeight-innerHeight)),60);
   if(!pgWant()){PG.on=false;document.body.classList.remove('paged');pgSync()}

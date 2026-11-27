@@ -9,7 +9,7 @@ function gaNet(net,fromCache,ev){var p=Promise.resolve(net);try{ev&&ev.waitUntil
   return new Promise(function(ok){var done=false,t;function fin(r){if(!done){done=true;clearTimeout(t);ok(r)}}
     t=setTimeout(function(){fc().then(function(c){if(c){gaSlow=Date.now()+30000;fin(c)}})},GA_MS);
     p.then(function(r){if(r&&r.status>=500)fc().then(function(c){fin(c||r)});else fin(r)},function(){fc().then(function(c){fin(c||Response.error())})});});}
-const CACHE='glenread-2.67';
+const CACHE='glenread-2.68';
 const CORE=['./','index.html','plaisio.js','manifest.json','icon-192.png','icon-512.png','icon-512-maskable.png','apple-touch-icon.png','privacy.html','G-glenapps.png','antigrafa.js','metafora-rythmisi.js','metafora-lipsi.js','efarmoges-mas.js','lang-en.js','exagogi.js','parousiasi.js','pdfjs/pdf.mjs','pdfjs/pdf.worker.mjs','lib/jspdf.umd.min.js','lib/jszip.min.js','fonts/OpenDyslexic-Regular.woff2','fonts/OpenDyslexic-Bold.woff2'];
 // το κοινό αρχείο της σελίδας GlenApps: αν λείπει για λίγο, η εγκατάσταση δεν πρέπει να αποτύχει
 const SHARED=['/efarmoges-mas.js'];
@@ -41,6 +41,15 @@ self.addEventListener('fetch',e=>{
     const nav=e.request.mode==='navigate';
     const key=u.origin+(u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname);
     const ms=nav?5000:u.pathname==='/efarmoges-mas.js'?4000:10000;
+    // ΑΜΕΣΟ ΑΝΟΙΓΜΑ: η εφαρμογή και οι βιβλιοθήκες της από την αποθήκη της συσκευής, χωρίς να περιμένουμε το δίκτυο.
+    // Οι νέες εκδόσεις έρχονται με το νέο sw.js (νέο όνομα αποθήκης → όλα κατεβαίνουν ξανά) και ισχύουν στο επόμενο άνοιγμα.
+    // Εξαίρεση το κοινό αρχείο της λίστας «Οι εφαρμογές μας» (θέλουμε την τελευταία λίστα).
+    if(u.pathname!=='/efarmoges-mas.js'&&!/\.json$/.test(u.pathname)){
+      e.respondWith(caches.open(CACHE).then(c=>c.match(key,{ignoreSearch:true})).then(hit=>hit||gaNet(timeout(fetch(e.request),ms).then(r=>{
+        if(r.ok&&r.type==='basic'){const c2=r.clone();caches.open(CACHE).then(x=>x.put(key,c2)).catch(()=>{})}return r}),
+        ()=>caches.match(key,{ignoreSearch:true}).then(r=>r||(nav?caches.match('index.html'):null)).then(r=>r||Response.error()),e)));
+      return;
+    }
     e.respondWith(gaNet(timeout(fetch(e.request),ms).then(r=>{
       // κρατάμε μόνο σωστές απαντήσεις (όχι 404/500 την ώρα που ανεβαίνει νέα έκδοση)
       if(r.ok&&r.type==='basic'){const c=r.clone();caches.open(CACHE).then(x=>x.put(key,c)).catch(()=>{});return r}

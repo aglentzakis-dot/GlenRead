@@ -28,7 +28,7 @@
   ],
   "file_handlers": [
     {
-      "action": "./",
+      "action": "./?anoigma=1",
       "accept": {
         "application/pdf": [
           ".pdf"
