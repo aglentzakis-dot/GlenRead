@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.70">
+<meta name="app-version" content="2.71">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -816,12 +816,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.70"></script>
-<script src="metafora-lipsi.js?v=2.70"></script>
+<script src="metafora-rythmisi.js?v=2.71"></script>
+<script src="metafora-lipsi.js?v=2.71"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.70';
+const VERSION='2.71';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -1887,6 +1887,7 @@ function openReader(){
   try{localStorage.setItem('glenread-last',JSON.stringify(same?l:{id:doc.id,y:0}))}catch(e){}posSave(same?l:{id:doc.id,y:0});
   pvClose();viewLabels();const wantPage=(!doc.kind||doc.slides)&&!(same&&l.v==='text'&&l.y>0); // πρώτη φορά: η σελίδα· μετά: όπου είχες μείνει
   // ώσπου να φανεί η σελίδα, δεν «αναβοσβήνει» το κείμενο από κάτω
+  if(!wantPage&&pvHand){pdfFree(pvHand.pdf);pvHand=null} // το ανοιγμένο PDF δεν θα χρειαστεί: ελευθερώνεται η μνήμη
   let pvP=null;if(wantPage){document.body.classList.add('pvwait');const un=()=>document.body.classList.remove('pvwait');setTimeout(un,1500);pvP=pvOpen({auto:true});pvP.finally(un).catch(()=>{})}
   if(wantPage)pvP.then(()=>{if(same&&l.v==='page'&&pv.on)setTimeout(()=>{const el=$(`.pvp[data-i="${l.p||0}"]`);if(el){const r=el.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height*(l.f||0)-80)}},60)});
   else if(pgWant())pgSync(same&&l.y>0?l.y:0);
