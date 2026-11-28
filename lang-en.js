@@ -400,7 +400,7 @@ var D={
 "Δεν δόθηκε άδεια για την κάμερα — ανοίγει η κάμερα του κινητού": "No camera permission — opening the phone camera",
 "Το φλας δεν άναψε": "The flash didn't turn on",
 "Αν χάθηκε η φωτογραφία, χρησιμοποίησε την κάμερα της εφαρμογής ή «Από φωτογραφίες»": "If the photo was lost, use the app camera or “From photos”",
-"Οι φωτογραφίες σου είναι εδώ — συνέχισε από εκεί που είχες μείνει": "Your photos are here — carry on where you left off",
+"📷 Έχεις φωτογραφίες που δεν διαβάστηκαν ακόμη — είναι κάτω από τη «Φωτογράφιση σελίδων»": "📷 You have photos not read yet — they are below «Scan pages»",
 "Μία φωτογραφία δεν διαβάστηκε — ίσως είναι πολύ μεγάλη": "One photo couldn't be read — it may be too large",
 "Η φωτογραφία μπήκε — πάτα «Αναγνώριση κειμένου»": "Photo added — tap “Recognise text”",
 "Οι φωτογραφίες μπήκαν — πάτα «Αναγνώριση κειμένου»": "Photos added — tap “Recognise text”",
