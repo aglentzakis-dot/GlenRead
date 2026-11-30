@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.72">
+<meta name="app-version" content="2.73">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -430,6 +430,7 @@ body.selon #bvAa{display:none}
 #bcBox .sbt button{flex:1;min-height:52px;font-size:15px;padding:0 6px}#bcBox .sbt button.sec{background:#fff;color:#1d1d1b;border-color:#fff}
 #bcBox .bcz{position:absolute;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 64px);left:16px;right:16px;display:flex;align-items:center;gap:10px;color:#fff;font-size:20px}#bcBox .bcz input{flex:1}#bcBox .bcz button{min-width:48px;min-height:44px;font-size:20px;background:#0008;border:1px solid #fff6;color:#fff;border-radius:10px}#bcBox .bcz button.on{background:var(--acc)}
 .fbRow button{min-width:44px}
+#rfChip{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 48px);z-index:39;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:2px solid var(--acc2);box-shadow:0 2px 10px #0003;border-radius:20px;padding:4px 4px 4px 10px;font-size:13px;max-width:94vw}#rfChip b{font:700 13px/1.2 ui-monospace,monospace;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rfChip button{min-height:34px;padding:0 10px;border-radius:16px;font-size:13px;white-space:nowrap}#rfChip .x{min-width:34px;padding:0;border-radius:50%;background:transparent;border:0;color:var(--soft)}body:not(.reading) #rfChip{display:none}
 #bgOcr{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:40;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 10px #0003;border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;max-width:92vw}#bgOcr button{min-width:32px;min-height:32px;padding:0;border-radius:50%;background:transparent;color:var(--ink);border:none;font-size:15px}
 body.pv #gMenu,body.bookmode #gMenu{opacity:.75}body.pv #gMenu:active,body.bookmode #gMenu:active{opacity:1}
 html.anoigma #home,html.anoigma #tabs,html.anoigma #gMenu{visibility:hidden}
@@ -816,12 +817,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.72"></script>
-<script src="metafora-lipsi.js?v=2.72"></script>
+<script src="metafora-rythmisi.js?v=2.73"></script>
+<script src="metafora-lipsi.js?v=2.73"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.72';
+const VERSION='2.73';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -1830,7 +1831,7 @@ function bgChip(t){let c=$('#bgOcr');if(!t){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='bgOcr';c.setAttribute('role','status');c.innerHTML='<span></span><button aria-label="Σταμάτα την αναγνώριση κειμένου">✕</button>';document.body.appendChild(c);
     c.querySelector('button').onclick=()=>{if(bgRun)bgRun.stop=true;if(ocrStop)try{ocrStop()}catch(e){}bgChip('');toast('Η αναγνώριση σταμάτησε — συνεχίζει την επόμενη φορά που θα ανοίξεις το έγγραφο')}}
   c.querySelector('span').textContent=t}
-function bgShow(d){if(doc===d&&!pv.on&&!$('#read').classList.contains('hidden')&&!editing){const q=$('#q').value.trim();render(q.length>1?q:'')}}
+function bgShow(d){if(doc===d)rfCheck();if(doc===d&&!pv.on&&!$('#read').classList.contains('hidden')&&!editing){const q=$('#q').value.trim();render(q.length>1?q:'')}}
 async function bgOcr(o){o=o||{};
   const d=doc;if(!d||!d.pages.some(p=>p.pend))return;if(bgRun){if(o.ocr&&bgRun.id===d.id)bgRun.ocr=true;return}
   const run=bgRun={id:d.id,stop:false,ocr:!!o.ocr};const my=runId;let pdf=null;
@@ -1864,7 +1865,7 @@ async function bgOcr(o){o=o||{};
       let r=null;try{await page.render({canvasContext:c.getContext('2d'),viewport:v2}).promise;ocrRunning(true);r=await ocrCanvas(c)}catch(e){if(run.stop||doc!==d||my!==runId)break;r=null}
       finally{ocrRunning(false);c.width=c.height=0;try{page.cleanup()}catch(e){}}
       if(!r||doc!==d)break;
-      d.pages[i]=r;await saveDoc(d,true);bgShow(d);
+      d.pages[i]=r;if(pv.on&&doc===d){const el=document.querySelector(`#pagesView .pvp[data-i="${i}"]`);if(el&&el._drawn)pvOcrLayer(el)}await saveDoc(d,true);bgShow(d);
     }
   }catch(e){console.warn(e)}
   finally{pdfFree(pdf);if(bgRun===run)bgRun=null;bgChip('');ocrRecycle()}
@@ -1877,10 +1878,38 @@ function finish(d){
   openReader();
 }
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ---------- Κωδικός πληρωμής RF (διεθνές πρότυπο ISO 11649) ----------
+// βρίσκεται μόνος του στο κείμενο, ελέγχεται με το ψηφίο ελέγχου (για να μη δοθεί ποτέ λάθος κωδικός) και αντιγράφεται με ένα πάτημα
+function rfOk(c){if(!/^RF\d{2}[0-9A-Z]{1,21}$/.test(c))return false;const s=(c.slice(4)+c.slice(0,4)).replace(/[A-Z]/g,ch=>ch.charCodeAt(0)-55);let m=0;for(const d of s)m=(m*10+ +d)%97;return m===1}
+function rfFind(text){const out=[],re=/R\s?F[\s:.\-]*/g;let m;const T=String(text||'');
+  while((m=re.exec(T))){const prev=T[m.index-1];if(prev&&/[A-Za-z0-9]/.test(prev))continue;
+    const toks=T.slice(m.index+m[0].length,m.index+m[0].length+60).split(/[\s\-]+/);let acc='',best='';
+    for(const t0 of toks){const t=t0.toUpperCase();if(!/^[0-9A-Z]+$/.test(t))break;acc+=t;if(acc.length>23)break;
+      for(const c of ['RF'+acc,'RF'+acc.replace(/O/g,'0').replace(/[IL]/g,'1')])if(rfOk(c)){best=c;break}}
+    if(best&&!out.includes(best))out.push(best)}
+  return out}
+const rfFmt=c=>c.replace(/(.{4})/g,'$1 ').trim();
+let rfHid=null;
+function rfCheck(){const old=$('#rfChip');if(!doc||(rfHid===doc.id)){if(old)old.remove();return}
+  const codes=[];for(const p of doc.pages||[]){for(const c of rfFind(p&&p.text))if(!codes.includes(c))codes.push(c);if(codes.length>2)break}
+  if(!codes.length){if(old)old.remove();return}
+  const c=old||document.createElement('div');c.id='rfChip';c.setAttribute('role','status');
+  c.innerHTML=`<span aria-hidden="true">💳</span><b title="${EN?'Payment code':'Κωδικός πληρωμής'}">${esc(rfFmt(codes[0]))}${codes.length>1?' (+'+(codes.length-1)+')':''}</b><button class="cp">📋 ${EN?'Copy':'Αντιγραφή'}</button><button class="x" aria-label="${EN?'Hide':'Κλείσιμο'}">✕</button>`;
+  c.querySelector('.cp').onclick=async()=>{let code=codes[0];
+    if(codes.length>1){const k=await new Promise(r=>{dlgOpen(EN?'Payment codes':'Κωδικοί πληρωμής',codes.map((x,i)=>`<button class="rfPick" data-k="${i}" style="width:100%;margin:4px 0;font:700 15px ui-monospace,monospace">${esc(rfFmt(x))}</button>`).join(''));document.querySelectorAll('.rfPick').forEach(b=>b.onclick=()=>{dlgClose();r(+b.dataset.k)});setTimeout(()=>{if($('#dlg').classList.contains('hidden'))r(-1)},60000)});if(k<0)return;code=codes[k]}
+    let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=code;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(x){}}
+    toast(ok?(EN?'✓ Copied: ':'✓ Αντιγράφηκε: ')+code:(EN?'Copy failed — hold your finger on the code and choose Copy':'Δεν αντιγράφηκε — κράτα πατημένο το δάχτυλο πάνω στον κωδικό και διάλεξε «Αντιγραφή»'))};
+  c.querySelector('.x').onclick=()=>{rfHid=doc&&doc.id;c.remove()};
+  if(!old)document.body.appendChild(c)}
+// σκαναρισμένη σελίδα: με παρατεταμένο πάτημα διαβάζεται, ώστε μετά να μαρκάρεται και να αντιγράφεται
+function pvNoText(el){if(!doc||!pv.on||document.body.classList.contains('drawing'))return;const tl=el.querySelector('.textLayer');if(tl&&tl.querySelector('span'))return;
+  const p=doc.pages[+el.dataset.i];if(!p)return;
+  if(p.pend){bgOcr({ocr:true});toast(EN?'🔍 Reading this page so you can select text — a few seconds…':'🔍 Διαβάζω τη σελίδα για να μπορείς να μαρκάρεις κείμενο — λίγα δευτερόλεπτα…')}
+  else if(p.ocr&&!p.lines)toast('Σε αυτό το έγγραφο το μαρκάρισμα στη σελίδα δεν γίνεται, γιατί διαβάστηκε με παλιότερη έκδοση. Άνοιξέ το ξανά από το αρχείο για να μαρκάρεται.')}
 function openReader(){
   lastSel='';lastSelAt=0;flushAll();trReset();if(tapMode)tapEnd();if(editing){editing=false;$('#reader').contentEditable=false;$('#mEditT').textContent='Διόρθωση κειμένου'}
   show('read');$('#q').value='';$('#hits').textContent='';
-  render();
+  render();rfCheck();
   let l=null;try{l=JSON.parse(localStorage.getItem('glenread-last')||'null')}catch(e){}
   if(!(l&&l.id===doc.id))l=posGet(doc.id);
   const same=!!(l&&l.id===doc.id);posT=null;
@@ -2491,7 +2520,7 @@ async function pvOpen(o){o=o||{};
   // σχεδιάζει μόνο τις σελίδες κοντά στην οθόνη και ελευθερώνει τις μακρινές, για να μη γεμίζει η μνήμη
   pv.obs=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting)pvDrawPage(el);else pvFree(el)}),{rootMargin:'1200px 0px'});
   box.querySelectorAll('.pvp').forEach(el=>{pv.obs.observe(el);pvBind(el);formLayer(el)});
-  pvTool(pv.tool,true);fillInfo();
+  pvTool(pv.tool,true);fillInfo();rfCheck();
   if(pv.fields&&pv.fields.length&&!doc.formHint){doc.formHint=1;saveDoc(doc);setTimeout(()=>toast(EN?'📝 This PDF is a form: tap the blue fields and type.':'📝 Αυτό το PDF είναι αίτηση με πεδία: πάτα πάνω στα μπλε πεδία και γράψε.'),600)}
   if(doc.pages.some(p=>p.ocr)&&!doc.pages.some(p=>p.lines)&&!doc.olHint){doc.olHint=1;setTimeout(()=>toast('Σε αυτό το έγγραφο το μαρκάρισμα στη σελίδα δεν γίνεται, γιατί διαβάστηκε με παλιότερη έκδοση. Άνοιξέ το ξανά από το αρχείο για να μαρκάρεται.'),1500)}
 }
@@ -3349,6 +3378,10 @@ const guessLang=t=>{const c=r=>(t.match(r)||[]).length,g=c(/[Ͱ-Ͽἀ-῿]/g),cy
 
 // θυμόμαστε την τελευταία επιλογή κειμένου, γιατί στο κινητό σβήνει μόλις πατήσεις κουμπί
 let lastSel='',lastSelAt=0;
+(()=>{const box=$('#pagesView');let t=0,sx=0,sy=0;const no=()=>clearTimeout(t);
+  box.addEventListener('pointerdown',e=>{no();if(e.pointerType==='mouse'||!e.isPrimary)return;const el=e.target.closest('.pvp');if(!el)return;sx=e.clientX;sy=e.clientY;t=setTimeout(()=>pvNoText(el),550)},{passive:true});
+  box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>12)no()},{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(k=>box.addEventListener(k,no,{passive:true}))})();
 document.addEventListener('selectionchange',()=>{const t=String(getSelection()||'').trim();if(t&&document.body.classList.contains('reading')){lastSel=t;lastSelAt=Date.now()}});
 function curPageText(){
   if(doc.pages.length<2)return fullText();
