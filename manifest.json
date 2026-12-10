@@ -119,6 +119,6 @@
   "id": "./",
   "description": "Διάβασε PDF, Word, PowerPoint και φωτογραφίες εγγράφων, με αναγνώριση κειμένου. Όλα μένουν στη συσκευή σου.",
   "launch_handler": {
-    "client_mode": "focus-existing"
+    "client_mode": "navigate-existing"
   }
 }
