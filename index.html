@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.74">
+<meta name="app-version" content="2.75">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -249,6 +249,10 @@ input[type=search]{flex:1;min-width:0}
 .rall .rth{background:var(--card,#fff);font-size:30px}
 #histQ{width:100%;margin:8px 0 4px}
 .list .it .hp{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}.list .it .hp i{display:block;height:100%;background:var(--acc2)}
+.fkCrumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin:2px 0 6px;font-size:14px}.fkCrumb button{background:none;border:0;color:var(--ink);padding:6px 6px;min-height:38px;font:inherit;font-weight:600;border-radius:8px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fkCrumb button:last-child{background:var(--line)}.fkCrumb span{color:var(--soft)}
+.fkActs{gap:6px;margin-bottom:4px;flex-wrap:nowrap}.fkActs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fkActs .ic{flex:0 0 auto;min-width:44px}
+.list .it.fk strong{font-weight:700}.list .it.fk [data-fk]{cursor:pointer}
+.fkPick button{display:block;width:100%;text-align:left;margin:4px 0;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fkPick button.on{outline:2px solid var(--acc2)}
 .list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .it:last-child{border:0}
 .list .it div{flex:1;min-width:0}
@@ -533,6 +537,7 @@ body.pvwait #reader,body.pvwait #lowConf,body.pvwait #pgBar{visibility:hidden}
     <h2 class="tabh">📄 Έγγραφα</h2>
   <div class="card" id="histBox">
     <div class="row"><strong style="flex:1">🕘 Όλα τα έγγραφα</strong><button class="sec hidden" id="bHistClose">✕</button><button class="hidden" id="bHist"></button></div>
+    <div id="fkBar"></div>
     <input type="search" id="histQ" placeholder="🔍 Αναζήτηση με το όνομα">
     <div class="list" id="histList"></div>
   </div>
@@ -817,12 +822,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.74"></script>
-<script src="metafora-lipsi.js?v=2.74"></script>
+<script src="metafora-rythmisi.js?v=2.75"></script>
+<script src="metafora-lipsi.js?v=2.75"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.74';
+const VERSION='2.75';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -996,7 +1001,7 @@ function srcDlg(x){
 }
 $('#srcAdd').onclick=()=>srcDlg(null);
 function bkPayload(docs){const P=posAll(),ids=new Set(docs.map(d=>String(d.id))),pos={};for(const k in P)if(ids.has(k))pos[k]=P[k];
-  return JSON.stringify({app:BK.app,version:VERSION,date:new Date().toISOString(),docs,pos,covers:bkCovers,piges:srcGet(),katalogos:KAT})}
+  return JSON.stringify({app:BK.app,version:VERSION,date:new Date().toISOString(),docs,pos,covers:bkCovers,piges:srcGet(),katalogos:KAT,fakeloi:FK})}
 async function changed(){try{docsCache=await allDocs();docsReady=true;await coversRefresh(docsCache)}catch(e){}try{window.GlenDrive&&GlenDrive.changed()}catch(e){}clearTimeout(bkTimer);bkTimer=setTimeout(()=>autoBackup(false),3000)}
 // Γράφει το αντίγραφο της ημέρας στον φάκελο. Κανόνες: ποτέ 0 έγγραφα, ποτέ ακρυπτογράφητο,
 // και αν το νέο έχει λιγότερα έγγραφα από το υπάρχον, κρατά πρώτα το παλιό ως «-prin-ΩΩΛΛΔΔ» (τα 10 νεότερα).
@@ -1080,6 +1085,9 @@ async function restore(txt){
     // θέσεις ανάγνωσης και εξώφυλλα μόνο για όσα επανήλθαν (δεν αλλάζουμε όσα ήδη υπάρχουν)
     try{const P=o.pos&&typeof o.pos==='object'?o.pos:{};nu.forEach(d=>{const l=P[String(d.id)];if(l&&typeof l==='object'&&!posGet(d.id)){const c={id:d.id};['y','p','f'].forEach(k=>{if(typeof l[k]==='number'&&isFinite(l[k]))c[k]=Math.max(0,l[k])});if(l.v==='page'||l.v==='text')c.v=l.v;posSave(c)}})}catch(e){}
     try{const C=o.covers&&typeof o.covers==='object'?o.covers:{};for(const d of nu){const u=C[String(d.id)];if(typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000)await draftSet('thumb-'+d.id,u)}}catch(e){}
+    // φάκελοι: προστίθενται όσοι λείπουν· τα έγγραφα που επανήλθαν μπαίνουν στον φάκελό τους (όσα έχεις ήδη δεν μετακινούνται)
+    try{if(o.fakeloi){const inF=fkClean(o.fakeloi),have=new Set(FK.list.map(f=>f.id));for(const f of inF.list)if(!have.has(f.id)&&FK.list.length<FK_MAX){FK.list.push(f);have.add(f.id)}
+      for(const d of nu){const k=String(d.id),fid=inF.at[k];if(fid&&have.has(fid)&&!FK.at[k])FK.at[k]=fid}FK=fkClean(FK);await draftSet('fakeloi',FK)}}catch(e){}
     const kk=await kMerge();toast('Η επαναφορά έγινε: '+nu.length+' έγγραφα'+(kk?' · '+kk+' βιβλία στη λίστα σου':''));changed();drawLast();
   }catch(e){toast('Αυτό δεν είναι αντίγραφο του GlenRead')}
 }
@@ -1907,6 +1915,7 @@ function pvNoText(el){if(!doc||!pv.on||document.body.classList.contains('drawing
   if(p.pend){bgOcr({ocr:true});toast(EN?'🔍 Reading this page so you can select text — a few seconds…':'🔍 Διαβάζω τη σελίδα για να μπορείς να μαρκάρεις κείμενο — λίγα δευτερόλεπτα…')}
   else if(p.ocr&&!p.lines)toast('Σε αυτό το έγγραφο το μαρκάρισμα στη σελίδα δεν γίνεται, γιατί διαβάστηκε με παλιότερη έκδοση. Άνοιξέ το ξανά από το αρχείο για να μαρκάρεται.')}
 function openReader(){
+  if(fkPend&&doc&&doc.id!=null){const k=String(doc.id);if(Date.now()-fkPend.t<600000&&fkPend.f&&fkGet(fkPend.f)&&!FK.at[k]){FK.at[k]=fkPend.f;fkSave();toast('📁 Μπήκε στον φάκελο «'+fkGet(fkPend.f).name+'»')}fkPend=null}
   lastSel='';lastSelAt=0;flushAll();trReset();if(tapMode)tapEnd();if(editing){editing=false;$('#reader').contentEditable=false;$('#mEditT').textContent='Διόρθωση κειμένου'}
   show('read');$('#q').value='';$('#hits').textContent='';
   render();rfCheck();
@@ -2164,7 +2173,7 @@ let curTab='arxiki';
 function tab(t){if(!document.querySelector('.tabp[data-p="'+t+'"]'))t='arxiki';curTab=t;
   document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==t));
   document.querySelectorAll('#tabs [data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-current',b.dataset.t===t?'page':'false')});
-  if(t==='eggrafa')try{drawHist()}catch(e){}
+  if(t==='eggrafa'){try{drawHist()}catch(e){}setTimeout(()=>{if(curTab==='eggrafa')newSeen('fakeloi')},4000)}
   if(t==='efarmoges')try{EFM()?EFM().page($('#efmPage')):0}catch(e){}
   scrollTo(0,0)}
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)};
@@ -2953,7 +2962,7 @@ async function printOrig(file){
 }
 $('#mPrint').onclick=()=>{newSeen('print');printAsk()};
 // «καινούργιο»: κίτρινη τελεία μέχρι να το ανοίξεις μία φορά
-const NEW_ITEMS={vivlio:['#tabs [data-t="vivlia"]','#findBox strong'],print:['#mPrint','#sheet details.cat[data-cat="file"] summary','#qGrid [data-k="print"]'],fill:['#mFill','#sheet details.cat[data-cat="bm"] summary','#qGrid [data-k="fill"]']};
+const NEW_ITEMS={fakeloi:['#tabs [data-t="eggrafa"]','#fkNew'],vivlio:['#tabs [data-t="vivlia"]','#findBox strong'],print:['#mPrint','#sheet details.cat[data-cat="file"] summary','#qGrid [data-k="print"]'],fill:['#mFill','#sheet details.cat[data-cat="bm"] summary','#qGrid [data-k="fill"]']};
 function newPaint(){let seen=[];try{seen=JSON.parse(localStorage.getItem('glenread-seen')||'[]')}catch(e){}
   for(const k in NEW_ITEMS)NEW_ITEMS[k].forEach(q=>document.querySelectorAll(q).forEach(el=>el.classList.toggle('newdot',!seen.includes(k))))}
 function newSeen(k){let seen=[];try{seen=JSON.parse(localStorage.getItem('glenread-seen')||'[]')}catch(e){}if(!seen.includes(k)){seen.push(k);try{localStorage.setItem('glenread-seen',JSON.stringify(seen))}catch(e){}}newPaint()}
@@ -3118,19 +3127,94 @@ async function shareOrSave(blob,name,extra){
   $('#dlgOk').textContent='📤 Κοινοποίηση';$('#dlgNo').textContent='Όχι, ευχαριστώ';
 }
 
-// ---------- Πρόσφατα ----------
+// ---------- Έγγραφα και φάκελοι ----------
+// Οι φάκελοι είναι μόνο οργάνωση: ζουν στο κινητό (IndexedDB), μπαίνουν στα κλειδωμένα αντίγραφα ασφαλείας
+// και ΠΟΤΕ δεν σβήνουν έγγραφα — αν διαγραφεί φάκελος, ό,τι είχε μέσα ανεβαίνει έναν φάκελο πάνω.
+const FK_MAX=300,FK_DEPTH=8;
+let FK={list:[],at:{}},fkCur='',fkPend=null;
+function fkName(n){return String(n||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60)}
+function fkClean(v){const o={list:[],at:{}};if(!v||typeof v!=='object')return o;const ids=new Set();
+  for(const f of (Array.isArray(v.list)?v.list:[]).slice(0,FK_MAX)){if(!f||typeof f.id!=='string'||!/^f[0-9a-z]{4,24}$/.test(f.id)||ids.has(f.id))continue;const n=fkName(f.name);if(!n)continue;
+    o.list.push({id:f.id,name:n,parent:typeof f.parent==='string'?f.parent:''});ids.add(f.id)}
+  const by=id=>o.list.find(x=>x.id===id);
+  o.list.forEach(f=>{if(f.parent&&!ids.has(f.parent))f.parent=''});
+  o.list.forEach(f=>{let p=f.parent,k=0;while(p&&k<30){if(p===f.id){f.parent='';break}p=(by(p)||{}).parent;k++}if(k>=FK_DEPTH)f.parent=''});
+  if(v.at&&typeof v.at==='object')for(const k in v.at){const fid=v.at[k];if(typeof fid==='string'&&ids.has(fid)&&/^[\w.\-]{1,60}$/.test(k))o.at[k]=fid}
+  return o}
+async function fkLoad(){try{FK=fkClean(await draftGet('fakeloi'))}catch(e){FK={list:[],at:{}}}}
+async function fkSave(){FK=fkClean(FK);await draftSet('fakeloi',FK);changed()}
+const fkGet=id=>id?FK.list.find(f=>f.id===id):null;
+const fkKids=id=>FK.list.filter(f=>f.parent===id).sort((a,b)=>a.name.localeCompare(b.name,LOC,{numeric:true}));
+function fkPath(id){const p=[];let f=fkGet(id),k=0;while(f&&k<30){p.unshift(f);f=fkGet(f.parent);k++}return p}
+const fkPathTxt=id=>fkPath(id).map(f=>f.name).join(' › ')||(EN?'All':'Όλα');
+function fkInside(id,anc){let f=fkGet(id),k=0;while(f&&k<30){if(f.id===anc)return true;f=fkGet(f.parent);k++}return false}
+function fkAsk(title,val,cb){dlgOpen(title,`<input id="fkIn" maxlength="60" autocomplete="off" placeholder="${EN?'e.g. Bills, Work, Taxes 2026':'π.χ. Λογαριασμοί, Δουλειά, Εφορία 2026'}" style="width:100%" value="${esc(val||'')}">`,()=>{const n=fkName($('#fkIn')&&$('#fkIn').value);if(n)cb(n);else toast(EN?'Write a name':'Γράψε ένα όνομα')});const i=$('#fkIn');if(i){i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#dlgOk').click()}};setTimeout(()=>{try{i.focus();i.select()}catch(x){}},50)}}
+function fkNew(parent,after){
+  if(FK.list.length>=FK_MAX)return toast(EN?'Too many folders':'Έφτασες το όριο των '+FK_MAX+' φακέλων');
+  if(parent&&fkPath(parent).length>=FK_DEPTH)return toast('Ως '+FK_DEPTH+' επίπεδα φακέλων — φτιάξ\' τον πιο έξω');
+  fkAsk(parent?'📁 Νέος υποφάκελος μέσα στο «'+fkGet(parent).name+'»':'📁 Νέος φάκελος','',async n=>{
+    if(fkKids(parent).some(f=>f.name.toLowerCase()===n.toLowerCase()))return toast('Υπάρχει ήδη φάκελος «'+n+'» εδώ');
+    const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);FK.list.push({id,name:n,parent:parent||''});await fkSave();
+    toast('📁 Φτιάχτηκε ο φάκελος «'+n+'»');after?after(id):drawHist()})}
+// μετακίνηση εγγράφου (doc) ή φακέλου (fold) σε άλλο φάκελο
+function fkMove(what,id){
+  const curF=what==='doc'?(FK.at[String(id)]||''):(fkGet(id)||{}).parent||'';
+  const bad=f=>what==='fold'&&(f.id===id||fkInside(f.id,id));
+  const tree=(par,dep)=>fkKids(par).filter(f=>!bad(f)).map(f=>`<button class="sec${f.id===curF?' on':''}" data-to="${f.id}" style="padding-left:${12+dep*18}px">📁 ${esc(f.name)}</button>`+(dep<FK_DEPTH?tree(f.id,dep+1):'')).join('');
+  dlgOpen(what==='doc'?'Μετακίνηση σε φάκελο':'Μετακίνηση φακέλου',`<div class="fkPick"><button class="sec${curF===''?' on':''}" data-to="">🗂 Όλα (χωρίς φάκελο)</button>${tree('',0)}<button data-to="+">➕ Νέος φάκελος…</button></div>`);
+  $('#dlgOk').classList.add('hidden');const restore=()=>$('#dlgOk').classList.remove('hidden');dlgCancel=restore;
+  $('#dlgB').querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{const to=b.dataset.to;restore();
+    if(to==='+'){dlgClose();return fkNew(what==='doc'?curF:'',nid=>{fkPut(what,id,nid)})}
+    dlgClose();fkPut(what,id,to)})}
+async function fkPut(what,id,to){
+  if(what==='doc'){const k=String(id);if(to)FK.at[k]=to;else delete FK.at[k]}
+  else{const f=fkGet(id);if(!f||(to&&(to===id||fkInside(to,id))))return;if(to&&fkPath(to).length+1>FK_DEPTH)return toast('Πολλά επίπεδα φακέλων');f.parent=to}
+  await fkSave();toast('✓ Μπήκε στο «'+fkPathTxt(to)+'»');drawHist()}
 async function drawHist(){
   const P=posAll(),key=m=>(P[String(m.id)]&&P[String(m.id)].t)||0,q=norm($('#histQ').value||'');
-  let list=(await docsMeta().catch(()=>[])).sort((a,b)=>(key(b)-key(a))||(b.id>a.id?1:-1));
-  if(q)list=list.filter(d=>norm(d.name).includes(q));
-  $('#histList').innerHTML=list.length?list.map(d=>`<div class="it"><div data-open="${esc(d.id)}"><strong>${esc(d.name)}</strong><span class="muted">${key(d)?esc(relTime(key(d)))+' · ':''}${esc(new Date(d.date).toLocaleDateString(LOC))} · ${d.n}${d.partial?' από '+esc(d.partial):''} σελ.${d.partial?' · διακόπηκε':''}${Math.round(posPct(d,P[String(d.id)])*100)>1?' · '+Math.round(posPct(d,P[String(d.id)])*100)+'%':''}</span><span class="hp"><i style="width:${Math.round(posPct(d,P[String(d.id)])*100)}%"></i></span></div><button class="sec" data-del="${esc(d.id)}">🗑</button></div>`).join(''):`<p class="muted">${q?'Δεν βρέθηκε έγγραφο με αυτό το όνομα.':'Δεν υπάρχουν ακόμη έγγραφα.'}</p>`;
+  let ok=true;const all=(await docsMeta().catch(()=>{ok=false;return []})).sort((a,b)=>(key(b)-key(a))||(b.id>a.id?1:-1));
+  if(ok){const ids=new Set(all.map(d=>String(d.id)));let dirty=false;for(const k in FK.at)if(!ids.has(k)){delete FK.at[k];dirty=true}if(dirty)draftSet('fakeloi',FK)}
+  if(fkCur&&!fkGet(fkCur))fkCur='';
+  const cnt={};all.forEach(d=>{let f=fkGet(FK.at[String(d.id)]),k=0;while(f&&k<30){cnt[f.id]=(cnt[f.id]||0)+1;f=fkGet(f.parent);k++}});
+  let list,folders;
+  if(q){list=all.filter(d=>norm(d.name).includes(q));folders=FK.list.filter(f=>norm(f.name).includes(q))}
+  else{list=all.filter(d=>(FK.at[String(d.id)]||'')===fkCur);folders=fkKids(fkCur)}
+  const path=fkPath(fkCur);
+  $('#fkBar').innerHTML=`<div class="fkCrumb" role="navigation" aria-label="Φάκελοι"><button data-fk="">🗂 Όλα</button>${path.map(f=>`<span aria-hidden="true">›</span><button data-fk="${f.id}">📁 ${esc(f.name)}</button>`).join('')}</div>
+    <div class="row fkActs"><button class="sec" id="fkNew">➕ ${fkCur?'Υποφάκελος':'Νέος φάκελος'}</button><button class="sec" id="fkAdd">📥 ${fkCur?'Αρχείο εδώ':'Πρόσθεσε αρχείο'}</button>${fkCur?'<button class="sec ic" id="fkMore" aria-label="Επιλογές φακέλου">⋯</button>':''}</div>`;
+  const fRow=f=>`<div class="it fk"><div data-fk="${f.id}"><strong>📁 ${esc(f.name)}</strong><span class="muted">${q?esc(fkPathTxt(f.parent))+' · ':''}${(cnt[f.id]||0)===1?'1 έγγραφο':(cnt[f.id]||0)+' έγγραφα'}${fkKids(f.id).length?' · '+fkKids(f.id).length+(fkKids(f.id).length===1?' υποφάκελος':' υποφάκελοι'):''}</span></div><button class="sec" data-mvf="${f.id}" aria-label="Μετακίνηση φακέλου">↪</button></div>`;
+  const dRow=d=>{const pc=Math.round(posPct(d,P[String(d.id)])*100),fi=FK.at[String(d.id)];return `<div class="it"><div data-open="${esc(d.id)}"><strong>${esc(d.name)}</strong><span class="muted">${q&&fi?'📁 '+esc(fkPathTxt(fi))+' · ':''}${key(d)?esc(relTime(key(d)))+' · ':''}${esc(new Date(d.date).toLocaleDateString(LOC))} · ${d.n}${d.partial?' από '+esc(d.partial):''} σελ.${d.partial?' · διακόπηκε':''}${pc>1?' · '+pc+'%':''}</span><span class="hp"><i style="width:${pc}%"></i></span></div><button class="sec" data-mv="${esc(d.id)}" aria-label="Μετακίνηση σε φάκελο">📁</button><button class="sec" data-del="${esc(d.id)}" aria-label="Διαγραφή">🗑</button></div>`};
+  $('#histList').innerHTML=(folders.length||list.length)?folders.map(fRow).join('')+list.map(dRow).join('')
+    :`<p class="muted">${q?'Δεν βρέθηκε έγγραφο ή φάκελος με αυτό το όνομα.':fkCur?'Ο φάκελος είναι άδειος. Πάτα «📥 Αρχείο εδώ» ή μετέφερε ένα έγγραφο εδώ με το 📁 δίπλα του.':'Δεν υπάρχουν ακόμη έγγραφα.'}</p>`;
+  try{newPaint()}catch(e){}
 }
 $('#histQ').oninput=()=>drawHist();
+$('#fkBar').onclick=e=>{
+  const c=e.target.closest('[data-fk]');if(c){fkCur=c.dataset.fk;$('#histQ').value='';drawHist();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='fkNew'){newSeen('fakeloi');fkNew(fkCur)}
+  else if(b.id==='fkAdd'){fkPend={f:fkCur,t:Date.now()};$('#fPdf').click()}
+  else if(b.id==='fkMore'){const f=fkGet(fkCur);if(!f)return;
+    dlgOpen('📁 '+f.name,`<div class="fkPick"><button class="sec" data-a="ren">✏️ Μετονομασία</button><button class="sec" data-a="mv">↪ Μετακίνηση σε άλλο φάκελο</button><button class="sec" data-a="del">🗑 Διαγραφή φακέλου</button></div><p class="muted" style="margin:8px 0 0">Η διαγραφή φακέλου <b>δεν σβήνει έγγραφα</b>: ό,τι έχει μέσα πηγαίνει στον από πάνω φάκελο.</p>`);
+    $('#dlgOk').classList.add('hidden');const restore=()=>$('#dlgOk').classList.remove('hidden');dlgCancel=restore;
+    $('#dlgB').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a;restore();dlgClose();
+      if(a==='ren')fkAsk('✏️ Μετονομασία φακέλου',f.name,async n=>{if(fkKids(f.parent).some(o=>o!==f&&o.name.toLowerCase()===n.toLowerCase()))return toast('Υπάρχει ήδη φάκελος «'+n+'» εδώ');f.name=n;await fkSave();drawHist()});
+      else if(a==='mv')fkMove('fold',f.id);
+      else if(a==='del'){const kids=fkKids(f.id).length,docs=Object.values(FK.at).filter(v=>v===f.id).length;
+        if(!confirm(`Διαγραφή του φακέλου «${f.name}»;`+((kids||docs)?`\n\n${docs} έγγραφα και ${kids} υποφάκελοι ΔΕΝ σβήνονται: πηγαίνουν στο «${fkPathTxt(f.parent)}».`:'')))return;
+        FK.list.forEach(o=>{if(o.parent===f.id)o.parent=f.parent});for(const k in FK.at)if(FK.at[k]===f.id){if(f.parent)FK.at[k]=f.parent;else delete FK.at[k]}
+        FK.list=FK.list.filter(o=>o!==f);fkCur=f.parent;fkSave().then(drawHist);toast('Ο φάκελος διαγράφηκε — τα έγγραφα κρατήθηκαν')}})}
+};
+$('#fPdf').addEventListener('cancel',()=>{fkPend=null});
 $('#histList').onclick=async e=>{
+  const fo=e.target.closest('[data-fk]');if(fo){fkCur=fo.dataset.fk;$('#histQ').value='';drawHist();try{$('#histBox').scrollIntoView({block:'start'})}catch(x){}return}
+  const mv=e.target.closest('[data-mv]');if(mv)return fkMove('doc',mv.dataset.mv);
+  const mf=e.target.closest('[data-mvf]');if(mf)return fkMove('fold',mf.dataset.mvf);
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
-  if(x){if(confirm('Διαγραφή αυτού του εγγράφου;')){const id=x.dataset.del,k=isNaN(+id)?id:+id;await delDoc(k);draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);drawHist();drawLast()}return}
+  if(x){if(confirm('Διαγραφή αυτού του εγγράφου;')){const id=x.dataset.del,k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];draftSet('fakeloi',FK);draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);drawHist();drawLast()}return}
   if(o){const id=o.dataset.open,f=await getDoc(isNaN(+id)?id:+id).catch(()=>null)||(await allDocs()).find(d=>d.id==id);if(f){doc=f;openReader()}}
 };
+fkLoad();
 
 // ---------- Κουμπιά ----------
 $('#bPdf').onclick=()=>$('#fPdf').click();
