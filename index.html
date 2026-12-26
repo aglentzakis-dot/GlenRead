@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.76">
+<meta name="app-version" content="2.77">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -243,6 +243,11 @@ input[type=search]{flex:1;min-width:0}
 .rth{width:100%;height:100%;border-radius:8px;border:1px solid var(--line);background:#fff center top/cover no-repeat;display:grid;place-items:center;font-size:24px;box-shadow:0 1px 3px #0002}
 #rcarWrap{margin-top:12px}.rhd{font-size:13px;font-weight:700;opacity:.7;margin-bottom:6px}
 .rcar{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#rcar.sel .rc .rth{position:relative}#rcar.sel .rc .rth::after{content:'';position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#0004;box-shadow:0 1px 3px #0006}
+#rcar.sel .rc.on .rth{outline:3px solid var(--acc2);outline-offset:-3px}#rcar.sel .rc.on .rth::after{content:'✓';background:var(--acc2);color:#fff;font:700 15px/20px system-ui;text-align:center}
+#rcar.sel #rAll{display:none!important}
+#rSelBar{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:6px 8px;border-radius:14px;background:color-mix(in srgb,var(--acc) 22%,var(--card));border:1px solid var(--acc2)}#rSelBar b{flex:1;font-size:14px}#rSelBar button{min-height:40px;padding:0 10px;white-space:nowrap}#rSelBar b{white-space:nowrap}
 .rc{flex:0 0 104px;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:stretch;gap:4px;padding:0;background:none!important;border:0!important;color:inherit!important;min-height:0;text-align:left;font-weight:400;box-shadow:none!important}
 .rc .rth{height:132px}.rc b{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .rc small{font-size:11.5px;opacity:.7}.rbar{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.rbar i{display:block;height:100%;background:var(--acc2)}
@@ -477,7 +482,7 @@ body.pvwait #reader,body.pvwait #lowConf,body.pvwait #pgBar{visibility:hidden}
   <button class="bigbook" id="goBooks"><span class="bbc" id="bbCovers"><span>📚</span></span><span class="bbt"><b>Τα βιβλία μου</b><small id="bbSub">Το ράφι σου και δωρεάν βιβλία</small></span><span class="bbg">›</span></button>
   <div class="card hidden" id="lastBox">
     <div class="row" style="flex-wrap:nowrap"><div id="lastTh" class="lth"></div><div style="flex:1;min-width:0"><strong>📖 Συνέχεια ανάγνωσης</strong><div class="muted" id="lastName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div><button id="lastOpen">Άνοιγμα</button></div>
-    <div id="rcarWrap" class="hidden"><div class="rhd">Προηγούμενα έγγραφα</div><div class="rcar" id="rcar"></div></div>
+    <div id="rcarWrap" class="hidden"><div class="rhd">Προηγούμενα έγγραφα</div><div id="rSelBar" class="hidden" role="toolbar"><b id="rSelN">0 επιλεγμένα</b><button class="sec" id="rSelAll">Όλα</button><button id="rSelDel">🗑 Διαγραφή</button><button class="sec" id="rSelX" aria-label="Τέλος επιλογής">✕</button></div><div class="rcar" id="rcar"></div></div>
   </div>
   <div class="card"><div class="sech">Νέο έγγραφο</div>
     <div class="big acts">
@@ -824,12 +829,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.76"></script>
-<script src="metafora-lipsi.js?v=2.76"></script>
+<script src="metafora-rythmisi.js?v=2.77"></script>
+<script src="metafora-lipsi.js?v=2.77"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.76';
+const VERSION='2.77';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -1268,15 +1273,26 @@ function fixText(t){
 // κλείνει ένα PDF και τον βοηθό του, για να ελευθερωθεί η μνήμη
 const pdfFree=x=>{try{const t=x&&x.loadingTask?x.loadingTask:x;const r=t&&t.destroy&&t.destroy();r&&r.catch&&r.catch(()=>{})}catch(e){}};
 const SLOW_OPEN=false,fileSaving={};let pvHand=null;
+// αποτύπωμα αρχείου (SHA-256) — για να μη μπαίνει το ίδιο έγγραφο πολλές φορές στο ιστορικό
+async function fpOf(buf){if(!(crypto&&crypto.subtle))return '';const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function docFind(fp,name,size){const metas=await docsMeta();let m=metas.find(x=>x.fp===fp);
+  if(!m){ // παλιά έγγραφα χωρίς αποτύπωμα: ίδιο όνομα και ίδιο μέγεθος πρωτοτύπου
+    for(const c of metas.filter(x=>!x.fp&&!x.kind&&x.name===name)){const f=await draftGet('file-'+c.id).catch(()=>null);if(f&&f.pdf&&f.pdf.byteLength===size&&(await fpOf(f.pdf.slice(0)))===fp){m=c;break}}}
+  if(!m)return null;const d=await getDoc(m.id).catch(()=>null);if(!d)return null;
+  const f=await draftGet('file-'+m.id).catch(()=>null);return f&&f.pdf?d:null}
 async function openPdf(file){
   const my=newRun(),gone=()=>my!==runId;show('work');$('#wTitle').textContent=file.name;prog(0,'Άνοιγμα αρχείου…');
   let pdf=null,task=null,part=null;const pages=[];
   try{
     await pdfReady().catch(()=>{});if(!window.pdfjsLib)throw new Error('nolib');
     const buf=await file.arrayBuffer();const orig=buf.slice(0);
+    // ίδιο αρχείο που υπάρχει ήδη (π.χ. ξανά από το email): ανοίγει το υπάρχον — με τις σημειώσεις του — και ανεβαίνει πρώτο, χωρίς διπλό
+    const fp=await fpOf(orig).catch(()=>'');
+    if(fp&&!fkPend){const old=await docFind(fp,file.name.replace(/\.pdf$/i,''),orig.byteLength).catch(()=>null);
+      if(old&&!gone()){doc=old;if(!old.fp){old.fp=fp;saveDoc(old,true)}openReader();toast(EN?'Already in your documents — opened that one':'Υπάρχει ήδη στα έγγραφά σου — άνοιξε αυτό, με όσα είχες γράψει');return}}
     const pid=Date.now();task=pdfLoad(buf,{key:pid,name:file.name});pdf=await task.promise.catch(e=>{throw task.__cancel?new Error('pwcancel'):e});
     // Ανοίγει ΑΜΕΣΩΣ: οι σελίδες δείχνονται σαν εικόνα και το κείμενο βγαίνει μετά, στο παρασκήνιο (bgOcr).
-    part={id:pid,date:new Date().toISOString(),name:file.name.replace(/\.pdf$/i,''),pages};
+    part={id:pid,date:new Date().toISOString(),name:file.name.replace(/\.pdf$/i,''),pages,fp};
     for(let p=1;p<=pdf.numPages;p++)pages.push({text:'',conf:0,ocr:false,pend:true});
     if(gone()){pdfFree(pdf);return}
     if(!await saveDoc(part,true)){pdfFree(pdf);return failHome()}
@@ -2144,7 +2160,7 @@ addEventListener('pagehide',flushAll);document.addEventListener('visibilitychang
 // «Συνέχεια ανάγνωσης» στην αρχική
 // στοιχεία εγγράφων χωρίς να κρατιέται όλο το κείμενο στη μνήμη
 async function docsMeta(){const d=await db;return new Promise((ok,no)=>{const out=[],tx=d.transaction('docs'),r=tx.objectStore('docs').openCursor();
-  r.onsuccess=()=>{const c=r.result;if(!c)return;const v=c.value,P=v.pages||[];out.push({id:v.id,name:v.name,date:v.date,n:P.length,partial:v.partial,kind:v.kind,scan:P.some(p=>p.ocr),book:!!v.book,author:v.author||''});c.continue()};
+  r.onsuccess=()=>{const c=r.result;if(!c)return;const v=c.value,P=v.pages||[];out.push({id:v.id,name:v.name,date:v.date,n:P.length,partial:v.partial,kind:v.kind,scan:P.some(p=>p.ocr),book:!!v.book,author:v.author||'',fp:v.fp||''});c.continue()};
   tx.oncomplete=()=>ok(out);tx.onerror=()=>no(tx.error)})}
 // πόσο έχεις διαβάσει (0–1)
 function posPct(m,l){if(!l)return 0;if(l.v==='page'&&m.n)return Math.min(1,((l.p||0)+(l.f||0))/m.n);return Math.min(1,l.y||0)}
@@ -2480,10 +2496,29 @@ async function drawLast(){
   $('#rcarWrap').classList.toggle('hidden',!rest.length);box.classList.remove('hidden');
   const open=async id=>{flushAll();const k=isNaN(+id)?id:+id;const f=await getDoc(k).catch(()=>null);if(!f){toast('Αυτό το έγγραφο σβήστηκε');return drawLast()}doc=f;openReader()};
   $('#lastOpen').onclick=()=>open(String(first.id));$('#lastTh').onclick=()=>open(String(first.id));
-  $('#rcar').onclick=e=>{const b=e.target.closest('.rc');if(!b)return;if(b.id==='rAll'){$('#bHist').click();$('#histBox').scrollIntoView({behavior:'smooth'});return}open(b.dataset.id)};
+  $('#rcar').onclick=e=>{const b=e.target.closest('.rc');if(!b)return;if(rSel){if(b.id!=='rAll'){if(rSelSkip){rSelSkip=false;return}b.classList.toggle('on');rSelPaint()}return}if(b.id==='rAll'){$('#bHist').click();$('#histBox').scrollIntoView({behavior:'smooth'});return}open(b.dataset.id)};
+  if(rSel)rSelEnd();
   thumbQ.length=0;box.querySelectorAll('.rth[data-th]').forEach(el=>{const m=metas.find(x=>String(x.id)===el.dataset.th);if(m&&!m.kind)thumbQ.push(el)});thumbFill();
 }
 drawLast();
+// ---------- Πολλαπλή επιλογή στα «Προηγούμενα έγγραφα»: κρατάς πατημένο → μαρκάρεις → διαγραφή ----------
+let rSel=false,rSelSkip=false;
+async function docRemove(id){const k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);
+  try{const l=JSON.parse(localStorage.getItem('glenread-last')||'null');if(l&&String(l.id)===String(id))localStorage.removeItem('glenread-last')}catch(e){}}
+function rSelPaint(){const n=document.querySelectorAll('#rcar .rc.on').length;$('#rSelN').textContent=n===1?'1 επιλεγμένο':n+' επιλεγμένα';$('#rSelDel').disabled=!n}
+function rSelStart(b){rSel=true;$('#rcar').classList.add('sel');$('#rSelBar').classList.remove('hidden');if(b&&b.id!=='rAll')b.classList.add('on');rSelPaint();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
+function rSelEnd(){rSel=false;$('#rcar').classList.remove('sel');$('#rSelBar').classList.add('hidden');document.querySelectorAll('#rcar .rc.on').forEach(x=>x.classList.remove('on'))}
+(()=>{const car=$('#rcar');let t=0,sx=0,sy=0;const no=()=>clearTimeout(t);
+  car.addEventListener('pointerdown',e=>{const b=e.target.closest('.rc');if(!b||b.id==='rAll'||rSel)return;sx=e.clientX;sy=e.clientY;no();t=setTimeout(()=>{rSelSkip=true;rSelStart(b)},500)},{passive:true});
+  car.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)no()},{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(k=>car.addEventListener(k,no,{passive:true}));
+  car.addEventListener('contextmenu',e=>{if(e.target.closest('.rc'))e.preventDefault()});
+  $('#rSelX').onclick=rSelEnd;
+  $('#rSelAll').onclick=()=>{const all=[...document.querySelectorAll('#rcar .rc:not(#rAll)')],on=all.every(x=>x.classList.contains('on'));all.forEach(x=>x.classList.toggle('on',!on));rSelPaint()};
+  $('#rSelDel').onclick=async()=>{const ids=[...document.querySelectorAll('#rcar .rc.on')].map(x=>x.dataset.id);if(!ids.length)return;
+    if(!confirm(ids.length===1?'Διαγραφή του εγγράφου;':'Διαγραφή '+ids.length+' εγγράφων;\n\nΣβήνονται από το κινητό μαζί με τις σημειώσεις τους.'))return;
+    for(const id of ids){try{await docRemove(id)}catch(e){}}draftSet('fakeloi',FK);rSelEnd();toast(ids.length===1?'Το έγγραφο διαγράφηκε':'Διαγράφηκαν '+ids.length+' έγγραφα');drawLast();try{drawHist()}catch(e){}};
+})();
 
 // ---------- Προβολή «Σελίδα» και σημειώσεις πάνω στο PDF ----------
 const PEN_COLORS=['#1e5eff','#e53935','#111111','#2e7d32','#8e24aa','#ff6d00'],HL_COLORS=['#ffe600','#7cfc00','#ff80ab','#4fc3f7','#ffab40'];
