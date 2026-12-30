@@ -5,7 +5,7 @@
 <script>/* άνοιγμα αρχείου από άλλη εφαρμογή: δεν δείχνουμε πρώτα την αρχική οθόνη, για να μην «αλλάζουν οθόνες» */
 (function(){try{var q=location.search;if(/[?&](anoigma|shared)=/.test(q)){document.documentElement.classList.add('anoigma');setTimeout(function(){document.documentElement.classList.remove('anoigma')},4000)}}catch(e){}})();</script>
 <script src="plaisio.js"></script>
-<meta name="app-version" content="2.77">
+<meta name="app-version" content="2.78">
 <!-- Ασφάλεια: η σελίδα φορτώνει κώδικα μόνο από εδώ και από συγκεκριμένες, κλειδωμένες εκδόσεις βιβλιοθηκών· στέλνει δεδομένα μόνο στο Google Drive του χρήστη· καμία εκτέλεση κειμένου ως κώδικα (eval) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/mammoth@1.8.0/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https: data: blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://tessdata.projectnaptha.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; img-src 'self' https://aglentzakis-dot.github.io data: blob: https://*.glenapps.gr https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -247,6 +247,7 @@ input[type=search]{flex:1;min-width:0}
 #rcar.sel .rc .rth{position:relative}#rcar.sel .rc .rth::after{content:'';position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#0004;box-shadow:0 1px 3px #0006}
 #rcar.sel .rc.on .rth{outline:3px solid var(--acc2);outline-offset:-3px}#rcar.sel .rc.on .rth::after{content:'✓';background:var(--acc2);color:#fff;font:700 15px/20px system-ui;text-align:center}
 #rcar.sel #rAll{display:none!important}
+.mkOpt{display:flex!important;align-items:center;gap:10px;margin:6px 0;text-align:left;font-size:15px;line-height:1.3}.mkOpt input{width:22px!important;height:22px;min-height:0;flex:0 0 22px;margin:0;padding:0}
 #rSelBar{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:6px 8px;border-radius:14px;background:color-mix(in srgb,var(--acc) 22%,var(--card));border:1px solid var(--acc2)}#rSelBar b{flex:1;font-size:14px}#rSelBar button{min-height:40px;padding:0 10px;white-space:nowrap}#rSelBar b{white-space:nowrap}
 .rc{flex:0 0 104px;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:stretch;gap:4px;padding:0;background:none!important;border:0!important;color:inherit!important;min-height:0;text-align:left;font-weight:400;box-shadow:none!important}
 .rc .rth{height:132px}.rc b{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
@@ -829,12 +830,12 @@ document.documentElement.lang=UI;if(UI==='en')document.write('<script src="lang-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="antigrafa.js"></script>
-<script src="metafora-rythmisi.js?v=2.77"></script>
-<script src="metafora-lipsi.js?v=2.77"></script>
+<script src="metafora-rythmisi.js?v=2.78"></script>
+<script src="metafora-lipsi.js?v=2.78"></script>
 <script src="/efarmoges-mas.js"></script>
 <script>window.EfarmogesMas||document.write('<script src="efarmoges-mas.js"><\/script>')</script>
 <script>
-const VERSION='2.77';
+const VERSION='2.78';
 const LOC=UI==='el'?'el-GR':'en-GB',EN=UI==='en';
 const $=s=>document.querySelector(s);
 $('#ver').textContent='GlenApps · '+VERSION; $('#ver2').textContent=VERSION;
@@ -1707,18 +1708,55 @@ async function ocrShots(sel){
     if(pages.length){saveDoc(part);toast('Η σελίδα '+(pages.length+1)+' δεν διαβάστηκε — κρατήθηκαν οι '+pages.length+' πρώτες στα «Πρόσφατα». Οι φωτογραφίες είναι ακόμη εδώ.')}
     failHome();if(!pages.length)toast(e.message==='timeout'?'Η αναγνώριση άργησε πολύ. Δοκίμασε φωτογραφία πιο κοντά και με καλό φως, ή μία-μία σελίδα.':'Η αναγνώριση απέτυχε. Χρειάζεται σύνδεση την πρώτη φορά.')}
 }
+// Φωτογραφίες → PDF: ένα αρχείο με όλες ή χωριστό για κάθε φωτογραφία, μέσα σε φάκελο της εφαρμογής και/ή στο κινητό
+function fkOptions(sel){const o=[`<option value="">🗂 Όλα (χωρίς φάκελο)</option>`];const walk=(par,dep)=>fkKids(par).forEach(f=>{o.push(`<option value="${f.id}"${f.id===sel?' selected':''}>${'\u00a0\u00a0\u00a0'.repeat(dep)}📁 ${esc(f.name)}</option>`);if(dep<FK_DEPTH)walk(f.id,dep+1)});walk('',0);o.push('<option value="+">➕ Νέος φάκελος…</option>');return o.join('')}
 async function makePdf(){
-  if(!shots.length)return;
+  if(!shots.length)return;await fkLoad();
+  const n=shots.length;let L={};try{L=JSON.parse(localStorage.getItem('glenread-mkpdf')||'{}')||{}}catch(e){}
+  const fk0=L.fk&&fkGet(L.fk)?L.fk:'';const nm=(EN?'Scan-':'Σάρωση-')+new Date().toISOString().slice(0,10);
+  dlgOpen('💾 Αποθήκευση ως PDF',`
+    ${n>1?`<p style="margin:0 0 6px"><b>Τι να φτιάξω από τις ${n} φωτογραφίες;</b></p>
+    <label class="mkOpt"><input type="radio" name="mkWay" value="one" ${L.way!=='each'?'checked':''}> 📄 Ένα PDF με ${n} σελίδες</label>
+    <label class="mkOpt"><input type="radio" name="mkWay" value="each" ${L.way==='each'?'checked':''}> 📄📄 Χωριστό PDF για κάθε φωτογραφία (${n} αρχεία)</label>`:''}
+    <p style="margin:0 0 4px"><b>Όνομα</b></p><input id="mkName" maxlength="80" style="width:100%" value="${esc(nm)}">
+    <p style="margin:10px 0 4px"><b>Πού να μπει;</b></p>
+    <label class="mkOpt"><input type="checkbox" id="mkApp" ${L.app===false?'':'checked'}> 📁 Στα Έγγραφα της εφαρμογής</label>
+    <select id="mkFk" style="width:100%;margin:2px 0 4px">${fkOptions(fk0)}</select>
+    <input id="mkNewFk" class="hidden" maxlength="60" style="width:100%;margin:2px 0" placeholder="Όνομα νέου φακέλου, π.χ. Brewtopia">
+    <label class="mkOpt"><input type="checkbox" id="mkDl" ${L.dl?'checked':''}> ⬇️ Και στο κινητό (στις «Λήψεις»)</label>`,
+    async()=>{
+      const way=(document.querySelector('input[name=mkWay]:checked')||{}).value||'one',app=$('#mkApp').checked,dl=$('#mkDl').checked;
+      let fk=$('#mkFk').value;const base=safeName(($('#mkName').value||nm).trim().replace(/\.pdf$/i,''))||nm;
+      if(!app&&!dl)return toast('Διάλεξε πού να μπει το PDF');
+      if(app&&fk==='+'){const fn=fkName($('#mkNewFk').value);if(!fn)return toast('Γράψε όνομα για τον νέο φάκελο');
+        const ex=fkKids('').find(f=>f.name.toLowerCase()===fn.toLowerCase());
+        if(ex)fk=ex.id;else{fk='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);FK.list.push({id:fk,name:fn,parent:''});await fkSave()}}
+      if(fk==='+')fk='';
+      try{localStorage.setItem('glenread-mkpdf',JSON.stringify({way,app,dl,fk}))}catch(e){}
+      makePdfGo(way==='each'&&n>1,base,app?fk:null,dl)});
+  const sel=$('#mkFk'),nf=$('#mkNewFk'),ap=$('#mkApp');
+  const sync=()=>{sel.disabled=!ap.checked;nf.classList.toggle('hidden',!(ap.checked&&sel.value==='+'));if(!nf.classList.contains('hidden'))setTimeout(()=>nf.focus(),30)};
+  sel.onchange=sync;ap.onchange=sync;sync();$('#dlgOk').textContent='💾 Αποθήκευση';
+}
+async function makePdfGo(each,base,fk,dl){
   if(!await jspdfReady())return toast('Χρειάζεται σύνδεση στο ίντερνετ την πρώτη φορά.');
-  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
-  for(let i=0;i<shots.length;i++){
-    const img=await loadImg(shots[i]);const c=imgToCanvas(img,1800);const data=c.toDataURL('image/jpeg',.82);
-    const W=595,H=842,r=Math.min(W/c.width,H/c.height);if(i)pdf.addPage();
-    pdf.addImage(data,'JPEG',(W-c.width*r)/2,(H-c.height*r)/2,c.width*r,c.height*r);
+  const {jsPDF}=window.jspdf,groups=each?shots.map(x=>[x]):[shots.slice()];let made=0;
+  toast('⏳ Φτιάχνω '+(groups.length>1?groups.length+' PDF…':'το PDF…'));
+  for(let g=0;g<groups.length;g++){
+    const pdf=new jsPDF({unit:'pt',format:'a4'});
+    for(let i=0;i<groups[g].length;i++){
+      const img=await loadImg(groups[g][i]);const c=imgToCanvas(img,1800);const data=c.toDataURL('image/jpeg',.82);
+      const W=595,H=842,r=Math.min(W/c.width,H/c.height);if(i)pdf.addPage();
+      pdf.addImage(data,'JPEG',(W-c.width*r)/2,(H-c.height*r)/2,c.width*r,c.height*r);
+    }
+    const name=base+(groups.length>1?' ('+(g+1)+')':''),blob=pdf.output('blob');
+    if(fk!==null){const buf=await blob.arrayBuffer(),id=Date.now()+g,fp=await fpOf(buf.slice(0)).catch(()=>'');
+      const d={id,date:new Date().toISOString(),name,fp,pages:groups[g].map(()=>({text:'',conf:0,ocr:false,pend:true}))};
+      if(await saveDoc(d,true)&&await draftSet('file-'+id,{pdf:buf})){made++;if(fk)FK.at[String(id)]=fk}}
+    if(dl)dlBlob(blob,name+'.pdf');
   }
-  const name=(EN?'Scan-':'Σάρωση-')+new Date().toISOString().slice(0,10)+'.pdf';
-  const blob=pdf.output('blob');
-  shareOrSave(blob,name);
+  if(fk!==null){if(fk)await fkSave();drawLast();try{drawHist()}catch(e){}
+    toast('✓ '+(made===1?'Το PDF μπήκε':made+' PDF μπήκαν')+' στο «'+fkPathTxt(fk)+'»'+(dl?' και στις Λήψεις':''))}
 }
 
 // ---------- Ζωντανή κάμερα μέσα στην εφαρμογή ----------
@@ -2503,7 +2541,7 @@ async function drawLast(){
 drawLast();
 // ---------- Πολλαπλή επιλογή στα «Προηγούμενα έγγραφα»: κρατάς πατημένο → μαρκάρεις → διαγραφή ----------
 let rSel=false,rSelSkip=false;
-async function docRemove(id){const k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);
+async function docRemove(id){const k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];fkTouch.add(String(id));draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);
   try{const l=JSON.parse(localStorage.getItem('glenread-last')||'null');if(l&&String(l.id)===String(id))localStorage.removeItem('glenread-last')}catch(e){}}
 function rSelPaint(){const n=document.querySelectorAll('#rcar .rc.on').length;$('#rSelN').textContent=n===1?'1 επιλεγμένο':n+' επιλεγμένα';$('#rSelDel').disabled=!n}
 function rSelStart(b){rSel=true;$('#rcar').classList.add('sel');$('#rSelBar').classList.remove('hidden');if(b&&b.id!=='rAll')b.classList.add('on');rSelPaint();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
@@ -2517,7 +2555,7 @@ function rSelEnd(){rSel=false;$('#rcar').classList.remove('sel');$('#rSelBar').c
   $('#rSelAll').onclick=()=>{const all=[...document.querySelectorAll('#rcar .rc:not(#rAll)')],on=all.every(x=>x.classList.contains('on'));all.forEach(x=>x.classList.toggle('on',!on));rSelPaint()};
   $('#rSelDel').onclick=async()=>{const ids=[...document.querySelectorAll('#rcar .rc.on')].map(x=>x.dataset.id);if(!ids.length)return;
     if(!confirm(ids.length===1?'Διαγραφή του εγγράφου;':'Διαγραφή '+ids.length+' εγγράφων;\n\nΣβήνονται από το κινητό μαζί με τις σημειώσεις τους.'))return;
-    for(const id of ids){try{await docRemove(id)}catch(e){}}draftSet('fakeloi',FK);rSelEnd();toast(ids.length===1?'Το έγγραφο διαγράφηκε':'Διαγράφηκαν '+ids.length+' έγγραφα');drawLast();try{drawHist()}catch(e){}};
+    for(const id of ids){try{await docRemove(id)}catch(e){}}fkSave();rSelEnd();toast(ids.length===1?'Το έγγραφο διαγράφηκε':'Διαγράφηκαν '+ids.length+' έγγραφα');drawLast();try{drawHist()}catch(e){}};
 })();
 
 // ---------- Προβολή «Σελίδα» και σημειώσεις πάνω στο PDF ----------
@@ -3206,7 +3244,13 @@ function fkClean(v){const o={list:[],at:{}};if(!v||typeof v!=='object')return o;
   if(v.at&&typeof v.at==='object')for(const k in v.at){const fid=v.at[k];if(typeof fid==='string'&&ids.has(fid)&&/^[\w.\-]{1,60}$/.test(k))o.at[k]=fid}
   return o}
 async function fkLoad(){try{FK=fkClean(await draftGet('fakeloi'))}catch(e){FK={list:[],at:{}}}}
-async function fkSave(){FK=fkClean(FK);await draftSet('fakeloi',FK);changed()}
+// Αποθήκευση με συγχώνευση: αν η εφαρμογή είναι ανοιχτή και αλλού (π.χ. εφαρμογή + Chrome), ένα παλιό αντίγραφο στη μνήμη
+// ΔΕΝ σβήνει φακέλους που φτιάχτηκαν στο άλλο — χάνεται μόνο ό,τι διαγράφηκε ρητά εδώ.
+const fkGone=new Set(),fkTouch=new Set();
+async function fkSave(){let cur=null;try{cur=fkClean(await draftGet('fakeloi'))}catch(e){}
+  if(cur){const have=new Set(FK.list.map(f=>f.id));for(const f of cur.list)if(!have.has(f.id)&&!fkGone.has(f.id))FK.list.push(f);
+    for(const k in cur.at)if(!(k in FK.at)&&!fkTouch.has(k))FK.at[k]=cur.at[k]}
+  FK=fkClean(FK);await draftSet('fakeloi',FK);changed()}
 const fkGet=id=>id?FK.list.find(f=>f.id===id):null;
 const fkKids=id=>FK.list.filter(f=>f.parent===id).sort((a,b)=>a.name.localeCompare(b.name,LOC,{numeric:true}));
 function fkPath(id){const p=[];let f=fkGet(id),k=0;while(f&&k<30){p.unshift(f);f=fkGet(f.parent);k++}return p}
@@ -3219,7 +3263,7 @@ function fkNew(parent,after){
   fkAsk(parent?'📁 Νέος υποφάκελος μέσα στο «'+fkGet(parent).name+'»':'📁 Νέος φάκελος','',async n=>{
     if(fkKids(parent).some(f=>f.name.toLowerCase()===n.toLowerCase()))return toast('Υπάρχει ήδη φάκελος «'+n+'» εδώ');
     const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);FK.list.push({id,name:n,parent:parent||''});await fkSave();
-    toast('📁 Φτιάχτηκε ο φάκελος «'+n+'»');after?after(id):drawHist()})}
+    toast('📁 Φτιάχτηκε ο φάκελος «'+n+'»'+(parent?' μέσα στο «'+fkGet(parent).name+'»':''));if(after)after(id);else{fkCur=id;drawHist()}})}
 // μετακίνηση εγγράφου (doc) ή φακέλου (fold) σε άλλο φάκελο
 function fkMove(what,id){
   const curF=what==='doc'?(FK.at[String(id)]||''):(fkGet(id)||{}).parent||'';
@@ -3231,13 +3275,13 @@ function fkMove(what,id){
     if(to==='+'){dlgClose();return fkNew(what==='doc'?curF:'',nid=>{fkPut(what,id,nid)})}
     dlgClose();fkPut(what,id,to)})}
 async function fkPut(what,id,to){
-  if(what==='doc'){const k=String(id);if(to)FK.at[k]=to;else delete FK.at[k]}
+  if(what==='doc'){const k=String(id);if(to){FK.at[k]=to;fkTouch.delete(k)}else{delete FK.at[k];fkTouch.add(k)}}
   else{const f=fkGet(id);if(!f||(to&&(to===id||fkInside(to,id))))return;if(to&&fkPath(to).length+1>FK_DEPTH)return toast('Πολλά επίπεδα φακέλων');f.parent=to}
   await fkSave();toast('✓ Μπήκε στο «'+fkPathTxt(to)+'»');drawHist()}
 async function drawHist(){
   const P=posAll(),key=m=>(P[String(m.id)]&&P[String(m.id)].t)||0,q=norm($('#histQ').value||'');
-  let ok=true;const all=(await docsMeta().catch(()=>{ok=false;return []})).sort((a,b)=>(key(b)-key(a))||(b.id>a.id?1:-1));
-  if(ok){const ids=new Set(all.map(d=>String(d.id)));let dirty=false;for(const k in FK.at)if(!ids.has(k)){delete FK.at[k];dirty=true}if(dirty)draftSet('fakeloi',FK)}
+  await fkLoad();let ok=true;const all=(await docsMeta().catch(()=>{ok=false;return []})).sort((a,b)=>(key(b)-key(a))||(b.id>a.id?1:-1));
+  if(ok){const ids=new Set(all.map(d=>String(d.id)));let dirty=false;for(const k in FK.at)if(!ids.has(k)){delete FK.at[k];fkTouch.add(k);dirty=true}if(dirty)fkSave()}
   if(fkCur&&!fkGet(fkCur))fkCur='';
   const cnt={};all.forEach(d=>{let f=fkGet(FK.at[String(d.id)]),k=0;while(f&&k<30){cnt[f.id]=(cnt[f.id]||0)+1;f=fkGet(f.parent);k++}});
   let list,folders;
@@ -3267,7 +3311,7 @@ $('#fkBar').onclick=e=>{
       else if(a==='del'){const kids=fkKids(f.id).length,docs=Object.values(FK.at).filter(v=>v===f.id).length;
         if(!confirm(`Διαγραφή του φακέλου «${f.name}»;`+((kids||docs)?`\n\n${docs} έγγραφα και ${kids} υποφάκελοι ΔΕΝ σβήνονται: πηγαίνουν στο «${fkPathTxt(f.parent)}».`:'')))return;
         FK.list.forEach(o=>{if(o.parent===f.id)o.parent=f.parent});for(const k in FK.at)if(FK.at[k]===f.id){if(f.parent)FK.at[k]=f.parent;else delete FK.at[k]}
-        FK.list=FK.list.filter(o=>o!==f);fkCur=f.parent;fkSave().then(drawHist);toast('Ο φάκελος διαγράφηκε — τα έγγραφα κρατήθηκαν')}})}
+        fkGone.add(f.id);for(const k in FK.at)if(FK.at[k]===f.id)fkTouch.add(k);FK.list=FK.list.filter(o=>o!==f);fkCur=f.parent;fkSave().then(drawHist);toast('Ο φάκελος διαγράφηκε — τα έγγραφα κρατήθηκαν')}})}
 };
 $('#fPdf').addEventListener('cancel',()=>{fkPend=null});
 $('#histList').onclick=async e=>{
@@ -3275,7 +3319,7 @@ $('#histList').onclick=async e=>{
   const mv=e.target.closest('[data-mv]');if(mv)return fkMove('doc',mv.dataset.mv);
   const mf=e.target.closest('[data-mvf]');if(mf)return fkMove('fold',mf.dataset.mvf);
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
-  if(x){if(confirm('Διαγραφή αυτού του εγγράφου;')){const id=x.dataset.del,k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];draftSet('fakeloi',FK);draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);drawHist();drawLast()}return}
+  if(x){if(confirm('Διαγραφή αυτού του εγγράφου;')){const id=x.dataset.del,k=isNaN(+id)?id:+id;await delDoc(k);delete FK.at[String(id)];fkTouch.add(String(id));fkSave();draftSet('file-'+id,null);draftDel('thumb-'+id);posDel(id);drawHist();drawLast()}return}
   if(o){const id=o.dataset.open,f=await getDoc(isNaN(+id)?id:+id).catch(()=>null)||(await allDocs()).find(d=>d.id==id);if(f){doc=f;openReader()}}
 };
 fkLoad();
